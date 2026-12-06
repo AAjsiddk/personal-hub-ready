@@ -1,0 +1,8 @@
+personal-hub - build stamp
+version: 467f33b02096
+sha256: 467f33b0209635a108fdd667b0e3c5988330f084ef88677483df5064d5d0e135
+files: 21
+generated_at_utc: 2026-12-06T23:30:33.912Z
+generated_at_cairo: 07/12/2026, 01:30:33
+kind: prepared (includes .env with the database password)
+note: this archive is generated from the running source on every download.

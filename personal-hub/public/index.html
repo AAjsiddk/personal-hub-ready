@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>مركزك</title>
+<meta name="theme-color" content="#0b0d12" />
+<meta name="description" content="مركزك الشخصي: كتابة، ملفات، روابط. متزامن بين الموبايل واللاب." />
+<link rel="manifest" href="/manifest.webmanifest" />
+<link rel="icon" href="/icons/icon-192.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="/icons/icon-192.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="مركزك" />
+<script src="/theme.js"></script>
+<link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+<!-- ============ auth ============ -->
+<div id="view-auth" class="auth-wrap hidden">
+  <div class="auth-card">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="56" height="56"><rect width="64" height="64" rx="16" fill="#5b8cff"/><path d="M18 42V22h6l8 10 8-10h6v20h-6V31l-8 10-8-10v11z" fill="#0b0d12"/></svg>
+    </div>
+    <h1 id="auth-title">مركزك</h1>
+    <p id="auth-sub" class="muted">اكتب كلمة السر بتاعتك.</p>
+
+    <form id="form-login" class="hidden" autocomplete="on">
+      <label class="field">
+        <span>الإيميل</span>
+        <input id="login-email" type="email" inputmode="email" autocomplete="username" dir="ltr" required />
+      </label>
+      <label class="field">
+        <span>كلمة السر</span>
+        <input id="login-pass" type="password" autocomplete="current-password" dir="ltr" required />
+      </label>
+      <button class="btn primary wide" type="submit">دخول</button>
+    </form>
+
+    <p id="auth-error" class="error hidden"></p>
+    <p class="muted tiny">الموقع ده ليك لوحدك. أول ما تسجل دخول من جهاز، الجهاز ده هيفضل داخل.</p>
+  </div>
+</div>
+
+<!-- ============ app ============ -->
+<div id="view-app" class="app hidden">
+  <aside id="sidebar" class="sidebar">
+    <div class="sidebar-head">
+      <div class="brand">
+        <span class="dot"></span>
+        <span class="brand-name">مركزك</span>
+      </div>
+      <button id="btn-close-sidebar" class="icon-btn only-mobile" aria-label="قفل القائمة">✕</button>
+    </div>
+    <nav class="nav">
+      <button class="nav-item active" data-section="notes">
+        <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.6 3.4a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span><span>كتابة</span><span class="count" id="count-notes">0</span>
+      </button>
+      <button class="nav-item" data-section="files">
+        <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg></span><span>ملفات</span><span class="count" id="count-files">0</span>
+      </button>
+      <button class="nav-item" data-section="links">
+        <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></span><span>روابط</span><span class="count" id="count-links">0</span>
+      </button>
+<button class="nav-item" data-section="settings">
+        <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 8.9 19a1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 4.5 15a1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></span><span>الإعدادات</span>
+      </button>
+      <button class="nav-item" data-section="trash">
+        <span class="ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg></span><span>السلة</span><span class="count" id="count-trash">0</span>
+      </button>
+    </nav>
+    <div class="sidebar-foot">
+      <button id="btn-theme" class="btn ghost wide">الوضع الفاتح</button>
+      <button id="btn-install" class="btn ghost wide">تثبيت التطبيق</button>
+      <button id="btn-logout" class="btn ghost wide">تسجيل خروج</button>
+      <p class="muted tiny" id="sync-state">متزامن</p>
+    </div>
+  </aside>
+  <div id="scrim" class="scrim hidden"></div>
+
+  <main class="main">
+    <header class="topbar">
+      <button id="btn-open-sidebar" class="icon-btn only-mobile" aria-label="القائمة">☰</button>
+      <h2 id="section-title">كتابة</h2>
+      <div class="search-wrap">
+        <svg class="search-ico" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.2-3.2"/></svg>
+        <input id="search" class="search-input" placeholder="ابحث في كل حاجة…" autocomplete="off" />
+        <div id="search-results" class="search-results hidden"></div>
+      </div>
+      <div class="topbar-actions">
+        <button id="btn-new" class="btn primary small">+ جديد</button>
+      </div>
+    </header>
+
+    <!-- notes -->
+    <section id="section-notes" class="section">
+      <div class="files-bar">
+        <div id="crumbs-notes" class="crumbs"></div>
+        <div class="files-bar-actions">
+          <button id="btn-new-folder-notes" class="btn ghost small">+ مجلد</button>
+        </div>
+      </div>
+      <div class="src-bar">
+        <div class="seg" data-filter="note">
+          <span class="seg-label">عرض</span>
+          <button type="button" data-v="all" class="on">الكل</button>
+          <button type="button" data-v="phone">موبايل</button>
+          <button type="button" data-v="laptop">لاب</button>
+        </div>
+      </div>
+      <div id="folders-notes" class="folders"></div>
+      <div id="notes-list" class="list"></div>
+      <div id="notes-empty" class="empty hidden">
+        <div class="empty-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.6 3.4a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
+        <h3>مفيش كتابة لسه</h3>
+        <p>ابدأ بأول ملاحظة، وهتلاقيها على الموبايل واللاب.</p>
+        <button id="empty-new-note" class="btn primary small">اكتب أول حاجة</button>
+      </div>
+
+      <div id="editor" class="editor hidden">
+        <div class="editor-bar">
+          <button id="btn-editor-back" class="icon-btn" aria-label="رجوع">→</button>
+          <span id="editor-status" class="muted tiny">محفوظ</span>
+          <div class="seg seg-inline" data-note-src>
+            <button type="button" data-v="phone">موبايل</button>
+            <button type="button" data-v="laptop">لاب</button>
+          </div>
+          <div class="spacer"></div>
+          <button id="btn-copy-note" class="btn ghost small">نسخ</button>
+          <button id="btn-delete-note" class="btn danger small">حذف</button>
+        </div>
+        <input id="note-title" class="note-title" placeholder="عنوان" />
+        <textarea id="note-body" class="note-body" placeholder="اكتب هنا…"></textarea>
+      </div>
+    </section>
+
+    <!-- files -->
+    <section id="section-files" class="section hidden">
+      <div class="files-bar">
+        <div id="crumbs" class="crumbs"></div>
+        <div class="files-bar-actions">
+          <button id="btn-new-folder" class="btn ghost small">+ مجلد</button>
+          <button id="btn-upload-top" class="btn primary small">رفع ملف</button>
+        </div>
+      </div>
+      <div class="src-bar">
+        <div class="seg" data-pick="file">
+          <span class="seg-label">المنشأ</span>
+          <button type="button" data-v="phone">موبايل</button>
+          <button type="button" data-v="laptop">لاب</button>
+        </div>
+        <div class="seg" data-filter="file">
+          <span class="seg-label">عرض</span>
+          <button type="button" data-v="all" class="on">الكل</button>
+          <button type="button" data-v="phone">موبايل</button>
+          <button type="button" data-v="laptop">لاب</button>
+        </div>
+      </div>
+
+      <div id="folders-grid" class="folders"></div>
+
+      <div id="dropzone" class="dropzone compact">
+        <div class="dz-inner">
+          <span class="dz-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg></span>
+          <p><strong>ارفع ملف</strong> للمجلد اللي انت جواه</p>
+          <p class="muted tiny dz-hint">اسحب الملف هنا أو اضغط لاختياره</p>
+          <input id="file-input" type="file" multiple hidden />
+          <button id="btn-pick-file" class="btn primary small">اختار ملف</button>
+        </div>
+        <div id="upload-progress" class="upload-progress hidden"><div id="upload-bar"></div></div>
+      </div>
+
+      <div id="files-list" class="list"></div>
+      <div id="files-empty" class="empty hidden">
+        <div class="empty-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2Z"/></svg></div>
+        <h3>المجلد فاضي</h3>
+        <p>ارفع ملف، أو اعمل مجلد جوه ده وتقدر تنظم كل حاجة زي ما تحب.</p>
+        <button id="empty-pick-file" class="btn primary small">ارفع ملف</button>
+      </div>
+    </section>
+
+    <!-- links -->
+    <section id="section-links" class="section hidden">
+      <div class="files-bar">
+        <div id="crumbs-links" class="crumbs"></div>
+        <div class="files-bar-actions">
+          <button id="btn-new-folder-links" class="btn ghost small">+ مجلد</button>
+        </div>
+      </div>
+      <div class="src-bar">
+        <div class="seg" data-pick="link">
+          <span class="seg-label">المنشأ</span>
+          <button type="button" data-v="phone">موبايل</button>
+          <button type="button" data-v="laptop">لاب</button>
+        </div>
+        <div class="seg" data-filter="link">
+          <span class="seg-label">عرض</span>
+          <button type="button" data-v="all" class="on">الكل</button>
+          <button type="button" data-v="phone">موبايل</button>
+          <button type="button" data-v="laptop">لاب</button>
+        </div>
+      </div>
+      <div id="folders-links" class="folders"></div>
+      <form id="form-link" class="link-form">
+        <input id="link-url" class="input ltr" placeholder="https://…" inputmode="url" autocomplete="off" dir="ltr" required />
+        <input id="link-title" class="input" placeholder="اسم اللينك (اختياري)" autocomplete="off" />
+        <button class="btn primary small" type="submit">إضافة</button>
+      </form>
+      <div id="links-list" class="list"></div>
+      <div id="links-empty" class="empty hidden">
+        <div class="empty-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg></div>
+        <h3>مفيش روابط لسه</h3>
+        <p>احفظ أي لينك هنا، وافتحه من أي جهاز وقت ما تحب.</p>
+        <button id="empty-add-link" class="btn primary small">ضيف لينك</button>
+      </div>
+    </section>
+
+    <!-- trash -->
+    <section id="section-trash" class="section hidden">
+      <p class="muted tiny trash-note">أي حاجة بتحذفها بتفضل هنا لحد ما تمسحها نهائي.</p>
+      <div id="trash-list" class="list"></div>
+      <div id="trash-empty" class="empty hidden">
+        <div class="empty-ico"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/></svg></div>
+        <h3>السلة فاضية</h3>
+        <p>كل حاجة بتحذفها هتظهر هنا، وتقدر ترجّعها في أي وقت.</p>
+      </div>
+    </section>
+
+    <!-- settings -->
+    <section id="section-settings" class="section hidden">
+      <div class="card stack">
+        <h3>اسم الموقع</h3>
+        <p class="muted tiny">ده الاسم اللي بيظهر فوق وفي التطبيق المثبت على الجهاز.</p>
+        <div class="inline-form">
+          <input id="set-appname" class="input" maxlength="40" />
+          <button id="btn-save-appname" class="btn primary small">حفظ</button>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3>الإيميل</h3>
+        <p class="muted tiny">بتسجل الدخول بيه. لو غيرته، استخدم الجديد من المرة الجاية.</p>
+        <div class="inline-form">
+          <input id="set-email" class="input ltr" type="email" dir="ltr" />
+          <button id="btn-save-email" class="btn primary small">حفظ</button>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3>نسخة احتياطية من بياناتك</h3>
+        <p class="muted tiny">ملف zip فيه كل ملاحظاتك وروابطك ومجلداتك وملفاتك زي ما هي.</p>
+        <div class="inline-form">
+          <a class="btn primary small" href="/api/backup.zip" download="hub-backup.zip">تنزيل نسخة احتياطية</a>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3>استرجاع من نسخة احتياطية</h3>
+        <p class="muted tiny">ارفع ملف النسخة الاحتياطية اللي نزلته قبل كده، وهيرجع كل حاجة زي ما كانت.</p>
+        <div class="inline-form">
+          <input id="restore-input" type="file" accept=".zip,application/zip" hidden />
+          <button id="btn-restore" class="btn ghost small">اختار ملف النسخة</button>
+          <span id="restore-status" class="muted tiny"></span>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3>نسخة جاهزة للنشر</h3>
+        <p class="muted tiny">zip فيه السورس كامل + ملف <code>.env</code> متظبط على قاعدة بياناتك وإيميلك، فأول ما تفك الضغط وتعمل <code>npm install</code> وبعدها <code>npm start</code> يشتغل على طول بنفس بياناتك.</p>
+        <p class="muted tiny"><strong>خد بالك:</strong> الملف ده فيه كلمة سر قاعدة البيانات. متبعتوش لحد ومتحطوش في مكان عام.</p>
+        <div class="inline-form">
+          <a class="btn primary small" href="/api/source-ready.zip" download="personal-hub-ready.zip">تنزيل النسخة الجاهزة (بها مفتاح قاعدة البيانات)</a>
+        </div>
+      </div>
+
+      <div class="card stack">
+        <h3>نسخة نظيفة من الكود</h3>
+        <p class="muted tiny">zip فيه السورس بس، من غير أي بيانات ولا كلمات سر. ده اللي تشاركه أو تحطه في مكان عام.</p>
+        <div class="inline-form">
+          <a class="btn ghost small" href="/api/source.zip" download="personal-hub-source.zip">تنزيل نسخة نظيفة (بدون أي أسرار)</a>
+        </div>
+        <p class="muted tiny" id="build-info"></p>
+      </div>
+
+      <div class="card stack hidden" id="card-local">
+        <h3>افتحه من الموبايل على نفس الواي فاي</h3>
+        <p class="muted tiny">صوّر الكود ده بكاميرا الموبايل، أو اكتب اللينك تحت في المتصفح. الموبايل واللاب لازم يكونوا على نفس الشبكة.</p>
+        <div class="qr-wrap"><img id="local-qr" class="qr" alt="كود فتح الموقع من الموبايل" width="180" height="180" /></div>
+        <p class="dir ltr" id="local-url"></p>
+        <p class="muted tiny">اللينك ده http مش https: التصفح والرفع والمزامنة شغالين عادي، لكن تثبيت التطبيق على الشاشة الرئيسية محتاج https، فمن اللينك المحلي هيفتح في المتصفح بس.</p>
+      </div>
+
+      <div class="card stack">
+        <h3>كلمة السر</h3>
+        <p class="muted tiny">لازم تكتب كلمة السر الحالية الأول.</p>
+        <div class="inline-form col">
+          <input id="pw-current" class="input ltr" type="password" dir="ltr" placeholder="كلمة السر الحالية" autocomplete="current-password" />
+          <input id="pw-new" class="input ltr" type="password" dir="ltr" placeholder="كلمة السر الجديدة" autocomplete="new-password" />
+          <input id="pw-confirm" class="input ltr" type="password" dir="ltr" placeholder="تأكيد كلمة السر الجديدة" autocomplete="new-password" />
+          <button id="btn-save-password" class="btn primary small">تغيير كلمة السر</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <h3 id="modal-title"></h3>
+    <div id="modal-fields"></div>
+    <div class="modal-actions">
+      <button id="modal-cancel" class="btn ghost small">إلغاء</button>
+      <button id="modal-submit" class="btn primary small">حفظ</button>
+    </div>
+  </div>
+</div>
+
+<div id="preview" class="preview hidden">
+  <div class="preview-bar">
+    <span id="preview-name"></span>
+    <div class="spacer"></div>
+    <a id="preview-download" class="btn ghost small" href="#" download>تنزيل</a>
+    <button id="preview-close" class="icon-btn" aria-label="قفل">✕</button>
+  </div>
+  <div id="preview-body" class="preview-body"></div>
+</div>
+
+<div id="toast" class="toast hidden"></div>
+<script src="/app.js"></script>
+</body>
+</html>
